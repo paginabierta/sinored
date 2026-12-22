@@ -1,0 +1,154 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "animadores": {
+      ".read": "auth != null && auth.token.email_verified === true && auth.token.email.toLowerCase() === root.child('dueno').val()",
+      ".write": "auth != null && auth.token.email_verified === true && auth.token.email.toLowerCase() === root.child('dueno').val()",
+      "$correo": {
+        ".validate": "newData.val() === true"
+      }
+    },
+    "guiones": {
+      "$uid": {
+        ".read": "auth != null && auth.token.email_verified === true && (auth.token.email.toLowerCase() === root.child('dueno').val() || root.child('animadores').child(auth.token.email.toLowerCase().replace('.', ',')).val() === true) && auth.uid === $uid",
+        ".write": "auth != null && auth.token.email_verified === true && (auth.token.email.toLowerCase() === root.child('dueno').val() || root.child('animadores').child(auth.token.email.toLowerCase().replace('.', ',')).val() === true) && auth.uid === $uid"
+      }
+    },
+    "informes": {
+      "$uid": {
+        ".read": "auth != null && auth.token.email_verified === true && (auth.token.email.toLowerCase() === root.child('dueno').val() || root.child('animadores').child(auth.token.email.toLowerCase().replace('.', ',')).val() === true) && auth.uid === $uid",
+        ".write": "auth != null && auth.token.email_verified === true && (auth.token.email.toLowerCase() === root.child('dueno').val() || root.child('animadores').child(auth.token.email.toLowerCase().replace('.', ',')).val() === true) && auth.uid === $uid"
+      }
+    },
+    "activa": {
+      "$uid": {
+        ".read": "auth != null && auth.token.email_verified === true && (auth.token.email.toLowerCase() === root.child('dueno').val() || root.child('animadores').child(auth.token.email.toLowerCase().replace('.', ',')).val() === true) && auth.uid === $uid",
+        ".write": "auth != null && auth.token.email_verified === true && (auth.token.email.toLowerCase() === root.child('dueno').val() || root.child('animadores').child(auth.token.email.toLowerCase().replace('.', ',')).val() === true) && auth.uid === $uid"
+      }
+    },
+    "tareasDe": {
+      "$uid": {
+        ".read": "auth != null && auth.token.email_verified === true && (auth.token.email.toLowerCase() === root.child('dueno').val() || root.child('animadores').child(auth.token.email.toLowerCase().replace('.', ',')).val() === true) && auth.uid === $uid",
+        ".write": "auth != null && auth.token.email_verified === true && (auth.token.email.toLowerCase() === root.child('dueno').val() || root.child('animadores').child(auth.token.email.toLowerCase().replace('.', ',')).val() === true) && auth.uid === $uid"
+      }
+    },
+    "salas": {
+      "$pin": {
+        ".read": "auth != null && data.child('meta/dueno').val() === auth.uid",
+        ".write": "auth != null && auth.token.email_verified === true && (auth.token.email.toLowerCase() === root.child('dueno').val() || root.child('animadores').child(auth.token.email.toLowerCase().replace('.', ',')).val() === true) && ((!data.exists() && newData.child('meta/dueno').val() === auth.uid) || (data.child('meta/dueno').val() === auth.uid && (!newData.exists() || newData.child('meta/dueno').val() === auth.uid)))",
+        "meta": {
+          ".read": "auth != null"
+        },
+        "pub": {
+          ".read": "auth != null"
+        },
+        "img": {
+          ".read": "auth != null"
+        },
+        "res": {
+          "$uid": {
+            ".read": "auth != null && auth.uid === $uid"
+          }
+        },
+        "gente": {
+          "$uid": {
+            ".read": "auth != null && auth.uid === $uid",
+            ".write": "auth != null && auth.uid === $uid && root.child('salas').child($pin).child('meta').exists()",
+            "n": {
+              ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 18"
+            },
+            "on": {
+              ".validate": "newData.isBoolean()"
+            },
+            "t": {
+              ".validate": "newData.val() === now"
+            },
+            "$otro": {
+              ".validate": false
+            },
+            ".validate": "newData.hasChildren(['n'])"
+          }
+        },
+        "resp": {
+          "$paso": {
+            "$uid": {
+              ".read": "auth != null && auth.uid === $uid",
+              ".write": "auth != null && auth.uid === $uid && newData.exists() && root.child('salas').child($pin).child('abierta').val() === $paso && root.child('salas').child($pin).child('gente').child($uid).exists() && (!data.exists() || root.child('salas').child($pin).child('cambia').val() === true)",
+              ".validate": "newData.hasChildren(['v', 't'])",
+              "v": {
+                ".validate": "newData.isString() && newData.val().length <= 2000"
+              },
+              "t": {
+                ".validate": "newData.val() === now"
+              },
+              "$otro": {
+                ".validate": false
+              }
+            }
+          }
+        },
+        "aportes": {
+          "$paso": {
+            "$id": {
+              ".write": "auth != null && !data.exists() && newData.child('u').val() === auth.uid && root.child('salas').child($pin).child('abierta').val() === $paso && root.child('salas').child($pin).child('gente').child(auth.uid).exists()",
+              ".validate": "newData.hasChildren(['u', 't'])",
+              "u": {
+                ".validate": "newData.isString()"
+              },
+              "t": {
+                ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 140"
+              },
+              "q": {
+                ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 3"
+              },
+              "$otro": {
+                ".validate": false
+              }
+            }
+          }
+        },
+        "votos": {
+          "$paso": {
+            "$uid": {
+              ".read": "auth != null && auth.uid === $uid",
+              ".write": "auth != null && auth.uid === $uid && root.child('salas').child($pin).child('abierta').val() === $paso && root.child('salas').child($pin).child('gente').child($uid).exists()",
+              ".validate": "newData.isString() && newData.val().length <= 4000"
+            }
+          }
+        }
+      }
+    },
+    "tareas": {
+      "$id": {
+        ".read": "auth != null && data.child('dueno').val() === auth.uid",
+        ".write": "auth != null && auth.token.email_verified === true && (auth.token.email.toLowerCase() === root.child('dueno').val() || root.child('animadores').child(auth.token.email.toLowerCase().replace('.', ',')).val() === true) && ((!data.exists() && newData.child('dueno').val() === auth.uid) || data.child('dueno').val() === auth.uid)",
+        "n": {
+          ".read": "auth != null"
+        },
+        "json": {
+          ".read": "auth != null"
+        },
+        "hechas": {
+          "$uid": {
+            ".read": "auth != null && auth.uid === $uid",
+            ".write": "auth != null && auth.uid === $uid && root.child('tareas').child($id).child('json').exists()",
+            ".validate": "newData.hasChildren(['n', 'p', 't'])",
+            "n": {
+              ".validate": "newData.isString() && newData.val().length <= 18"
+            },
+            "p": {
+              ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100"
+            },
+            "t": {
+              ".validate": "newData.val() === now"
+            },
+            "$otro": {
+              ".validate": false
+            }
+          }
+        }
+      }
+    }
+  }
+}

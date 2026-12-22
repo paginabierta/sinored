@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sinored</title>
+<meta name="description" content="Preguntas, juegos y dinámicas en vivo para encuentros, charlas y catequesis.">
+<meta name="theme-color" content="#b52842">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="iconos/icono-192.png">
+<link rel="apple-touch-icon" href="iconos/icono-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Figtree:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="logo" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path stroke-width="3.6" d="M4 37C12 23 19 10 29 10c8 0 13 7 16 14-3 7-8 14-16 14C19 38 12 25 4 11"/><path stroke-width="2.200" d="M29 10L19.500 24 29 38 38 24zM19.500 24H38"/></g><g fill="var(--nudo,#ffc93c)"><circle cx="29" cy="10" r="4.200"/><circle cx="29" cy="38" r="4.200"/><circle cx="19.500" cy="24" r="4.200"/><circle cx="38" cy="24" r="4.200"/></g></symbol>
+<symbol id="pan" viewBox="0 0 48 48"><path fill="currentColor" d="M4 29c0-11 9-18 20-18s20 7 20 18c0 6-4 9-9 9H13c-5 0-9-3-9-9z"/><path d="M14 17l5 9M23 15l5 9M32 17l4 8" stroke="var(--cut)" stroke-width="3" stroke-linecap="round"/></symbol>
+<symbol id="pez" viewBox="0 0 48 48"><path fill="currentColor" d="M3 25C10 12 24 11 34 21l10-9c-3 8-3 17 0 25l-10-8C24 39 10 38 3 25z"/><circle cx="13" cy="22" r="2.6" fill="var(--cut)"/><path d="M21 18c3 4 3 9 0 14" stroke="var(--cut)" stroke-width="2.6" fill="none" stroke-linecap="round"/></symbol>
+<symbol id="uva" viewBox="0 0 48 48"><path d="M24 14c0-5 1-8 5-11" stroke="currentColor" stroke-width="3.4" fill="none" stroke-linecap="round"/><path fill="currentColor" d="M22 11C16 3 9 5 7 9c5 5 10 5 15 2z"/><g fill="currentColor" stroke="var(--cut)" stroke-width="1.4"><circle cx="13" cy="20" r="6.4"/><circle cx="24" cy="20" r="6.4"/><circle cx="35" cy="20" r="6.4"/><circle cx="18.500" cy="29.500" r="6.4"/><circle cx="29.500" cy="29.500" r="6.4"/><circle cx="24" cy="39" r="6.4"/></g></symbol>
+<symbol id="lam" viewBox="0 0 48 48"><path fill="currentColor" d="M3 27h27c5 0 8-5 15-5-1 10-9 17-18 17H18C10 39 3 35 3 27z"/><path fill="currentColor" d="M41 3c6 7 6 11 0 16-6-5-5-9 0-16zM12 25c0-5 12-5 12 0z"/><rect x="13" y="38" width="17" height="6" rx="2" fill="currentColor"/></symbol>
+<symbol id="hat" viewBox="0 0 60 60"><circle cx="31" cy="33" r="27" fill="#2b1020" opacity=".2"/><circle cx="30" cy="30" r="27" fill="#f3d48c"/><circle cx="30" cy="30" r="22.500" fill="none" stroke="#dcb35c" stroke-width="1.500"/><circle cx="30" cy="30" r="18.500" fill="none" stroke="#dcb35c" stroke-width="1.500"/><ellipse cx="30" cy="30" rx="14.500" ry="12.500" fill="currentColor"/><ellipse cx="30" cy="29" rx="11.500" ry="9.500" fill="#fae3aa"/><path d="M22 29c4-3 12-3 16 0" stroke="#c99a3d" stroke-width="2.200" fill="none" stroke-linecap="round"/></symbol>
+</defs></svg>
+<header><div class="in"><a class="logo" href="#inicio"><svg width="46" height="46" aria-hidden="true"><use href="#logo"/></svg>Sinored</a><button id="inst" class="y" hidden>Instalar</button><a href="#animar" data-n="animar">Animador</a><a href="#actividades" data-n="actividades">Actividades</a></div></header>
+<p id="aviso" role="status" hidden></p>
+<main>
+<section id="v-inicio" hidden>
+<div class="band hero"><div class="in"><div><h1>Hay puesto en la mesa para todos</h1><p>Entra con el PIN que ves en la pantalla y participa desde tu celular.</p></div>
+<form class="join" id="join"><label for="pin">PIN del encuentro</label><input id="pin" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" autocomplete="off" required><label for="nom">Tu nombre</label><input id="nom" maxlength="18" placeholder="Como te dicen" autocomplete="off" required><button class="y">Sentarme a la mesa</button><span class="mute" style="font-size:14px">Solo un nombre. Sin cuenta, correo ni teléfono.</span></form></div>
+<svg class="scene" viewBox="0 -24 1200 374" preserveAspectRatio="xMidYMid slice" aria-hidden="true" id="scene"></svg></div>
+</section>
+<section id="v-sala" class="band" hidden><div class="in angosto"><div class="row" style="justify-content:space-between;margin-bottom:16px"><h2 id="ctit" style="font-size:24px"></h2><button class="q" id="csal">Salir</button></div><div class="phone ancho" id="cel" aria-live="polite"></div></div></section>
+<section id="v-animar" class="band" hidden><div class="in" id="lista"></div></section>
+<section id="v-actividades" class="band" hidden><div class="in"><h2>Actividades</h2><p class="mute" style="margin-top:8px">Toca cualquiera para probarla con participantes de ejemplo.</p><div id="acts"></div></div></section>
+<section id="v-editar" class="band" hidden><div class="in" id="ed"></div></section>
+<section id="v-conducir" class="band" hidden><div class="in">
+<div class="row" style="justify-content:space-between;margin-bottom:18px"><h2 id="ltit"></h2><div class="row"><button class="q" id="full">Pantalla completa</button><button class="q" id="salir">Salir</button></div></div>
+<p class="nota" id="red" hidden>Se cayó la conexión. Apenas vuelva, todo sigue donde iba.</p>
+<div class="live"><div><div class="screen" id="scr"></div></div><div id="lado"><div class="cap">Celular de un participante</div><div class="phone" id="ph"></div></div></div>
+<div class="ctl" id="ctl"></div></div></section>
+<section id="v-mando" class="band" hidden><div class="in angosto"><div class="ctl lejos" id="mandoC" style="margin:0"></div></div></section>
+<section id="v-ritmo" class="band" hidden><div class="in angosto"><div class="row" style="justify-content:space-between;margin-bottom:16px"><h2 id="rtit"></h2><button class="q" id="rsal">Salir</button></div><div id="rit"></div></div></section>
+</main>
+<script src="js/qrcode.js"></script>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
